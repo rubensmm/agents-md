@@ -1,0 +1,30 @@
+# Configuração do Cursor para Agents-MD
+# Este arquivo é opcional e pode ser personalizado conforme necessário
+
+# Atalhos personalizados (exemplo)
+# shortcuts:
+#   - name: "Run Scanner"
+#     command: "cursor:agent"
+#     args: ["scanner/SCANNER_HUMAN.md"]
+
+# Configurações de workspace
+workspace:
+  # Ignorar arquivos de output nos resultados de busca
+  search:
+    exclude:
+      - "**/OUTPUT.md"
+      - "**/cache/**"
+      - "**/sessions/**"
+
+# Configurações de agentes
+agents:
+  # Configurações padrão para agentes
+  default:
+    temperature: 0.1  # Baixa temperatura para outputs mais determinísticos
+    max_tokens: 4000  # Ajuste conforme necessário
+
+# Notas
+# Este arquivo é opcional. O Cursor funcionará sem ele.
+# Personalize conforme suas necessidades.
+
+
