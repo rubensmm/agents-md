@@ -1,0 +1,11 @@
+# Arquivos de atributos Git
+# Define comportamento específico para certos arquivos
+
+# Templates originais devem ser sempre rastreados (mesmo que estejam no .gitignore)
+# Use git add -f para forçar adição se necessário
+scanner/SCANNER_HUMAN.md -text
+analyzer/ANALYZER_HUMAN.md -text
+draft/DRAFT_HUMAN.md -text
+verify/VERIFY_HUMAN.md -text
+propose/PROPOSE_HUMAN.md -text
+

@@ -15,7 +15,7 @@ Você deve limpar uma execução anterior quando:
 
 ### Outputs Intermediários
 
-Estes arquivos são gerados durante a execução e podem ser limpos:
+Estes arquivos são gerados durante a execução e **NÃO devem ser commitados** (já estão no `.gitignore`):
 
 - `scanner/OUTPUT.md` - Metadados do projeto
 - `analyzer/OUTPUT.md` - Análise de padrões
@@ -25,7 +25,12 @@ Estes arquivos são gerados durante a execução e podem ser limpos:
 
 ### Arquivos HUMAN.md Criados Automaticamente
 
-Os arquivos `{AGENT}_HUMAN.md` criados automaticamente pelos agentes anteriores são removidos. Os arquivos originais (se existirem) são preservados.
+Os arquivos `{AGENT}_HUMAN.md` criados automaticamente pelos agentes anteriores contêm dados específicos de projetos e **NÃO devem ser commitados** (já estão no `.gitignore`).
+
+**IMPORTANTE**: 
+- Templates originais (já commitados) continuam sendo rastreados pelo git
+- Novos HUMAN.md criados automaticamente serão ignorados pelo `.gitignore`
+- O script `cleanup.sh` remove automaticamente os HUMAN.md criados automaticamente
 
 ### Pasta OUTPUTS/
 
@@ -43,13 +48,36 @@ Você pode limpar:
 
 ### Arquivos Preservados
 
-Estes arquivos **NUNCA** são removidos:
+Estes arquivos **NUNCA** são removidos e **devem ser commitados**:
 
 - ✅ `{AGENT}_SYSTEM.md` - Prompts do sistema
-- ✅ `{AGENT}_HUMAN.md` originais (se existirem)
+- ✅ `{AGENT}_HUMAN.md` templates originais (já commitados)
 - ✅ `examples/EXAMPLE_OUTPUT.md` - Exemplos
 - ✅ `ORCHESTRATOR.md` - Orquestrador principal
-- ✅ `README.md` e outros arquivos de documentação
+- ✅ `README.md`, `CLEANUP.md` e outros arquivos de documentação
+- ✅ `scripts/cleanup.sh` - Script de limpeza
+- ✅ `.gitignore` - Configuração do git
+
+## Verificação Antes de Commitar
+
+**CRÍTICO**: Antes de fazer commit, verifique se não há dados de projetos específicos:
+
+```bash
+# Verificar se há OUTPUT.md não ignorados
+git status
+
+# Verificar se há HUMAN.md com dados de projetos específicos
+grep -r "/home/rubensmm/projetos/" scanner/ analyzer/ draft/ verify/ propose/ 2>/dev/null || echo "Nenhum caminho específico encontrado"
+
+# Executar limpeza antes de commitar
+./scripts/cleanup.sh --all
+```
+
+**O que NÃO deve aparecer no commit**:
+- ❌ Caminhos absolutos de projetos específicos
+- ❌ OUTPUT.md de qualquer agente
+- ❌ Conteúdo de OUTPUTS/
+- ❌ HUMAN.md criados automaticamente com dados de projetos
 
 ## Como Usar o Script de Limpeza
 

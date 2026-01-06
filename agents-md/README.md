@@ -239,6 +239,31 @@ agents-md/
     └── CURSOR_SHORTCUTS.md
 ```
 
+## O que Commitar e o que Não Commitar
+
+### ✅ Deve ser Commitado
+
+- `{AGENT}_SYSTEM.md` - Prompts do sistema
+- `{AGENT}_HUMAN.md` templates originais (já commitados)
+- `examples/EXAMPLE_OUTPUT.md` - Exemplos de formato
+- `ORCHESTRATOR.md`, `README.md`, `CLEANUP.md` - Documentação
+- `scripts/cleanup.sh` - Scripts utilitários
+- `.gitignore`, `.gitattributes` - Configuração do git
+- `docs/` - Documentação detalhada
+
+### ❌ NÃO Deve ser Commitado
+
+Estes arquivos contêm dados específicos de projetos e estão no `.gitignore`:
+
+- `{AGENT}/OUTPUT.md` - Outputs de agentes (dados de projetos específicos)
+- `OUTPUTS/` - Resultados finais (AGENTS.md de projetos específicos)
+- `{AGENT}_HUMAN.md` criados automaticamente (contêm dados de projetos)
+
+**Antes de commitar**:
+1. Execute `./scripts/cleanup.sh --all` para limpar dados de projetos
+2. Verifique com `git status` que não há arquivos de projetos específicos
+3. Consulte [`CLEANUP.md`](CLEANUP.md) para mais detalhes
+
 ## Licença
 
 Este projeto faz parte do sistema agents-md-agent.

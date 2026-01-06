@@ -2,7 +2,47 @@
 cache/
 sessions/
 
-# Outputs temporários (manter OUTPUTS/ mas não arquivos temporários)
+# ============================================
+# DADOS DE PROJETOS ESPECÍFICOS
+# ============================================
+# Estes arquivos contêm dados específicos de projetos analisados
+# e NÃO devem ser commitados no repositório.
+
+# Outputs de agentes (contêm dados específicos de projetos)
+scanner/OUTPUT.md
+analyzer/OUTPUT.md
+draft/OUTPUT.md
+verify/OUTPUT.md
+propose/OUTPUT.md
+
+# Resultados finais (contêm AGENTS.md de projetos específicos)
+OUTPUTS/
+
+# HUMAN.md criados automaticamente pelos agentes
+# NOTA IMPORTANTE: 
+# - Templates originais (já commitados) continuarão sendo rastreados pelo git
+# - Novos HUMAN.md criados automaticamente pelos agentes serão ignorados
+# - HUMAN.md criados automaticamente contêm dados específicos de projetos:
+#   * Caminhos absolutos de projetos específicos (ex: /home/user/projetos/meu-projeto)
+#   * Referências a OUTPUT.md anteriores com dados de projetos
+#   * Conteúdo específico do projeto analisado
+#
+# O script cleanup.sh remove automaticamente os HUMAN.md criados automaticamente.
+# Se você precisar adicionar/atualizar um template original, use: git add -f {agent}/{AGENT}_HUMAN.md
+#
+# IMPORTANTE: Antes de commitar, sempre execute ./scripts/cleanup.sh para garantir
+# que não há dados de projetos específicos nos arquivos.
+#
+# NOTA SOBRE TEMPLATES: Templates originais já commitados continuarão sendo rastreados.
+# Para adicionar/atualizar um template original após estar no .gitignore, use:
+# git add -f {agent}/{AGENT}_HUMAN.md
+scanner/SCANNER_HUMAN.md
+analyzer/ANALYZER_HUMAN.md
+draft/DRAFT_HUMAN.md
+verify/VERIFY_HUMAN.md
+propose/PROPOSE_HUMAN.md
+
+# Outputs temporários
 *.tmp
 *.log
 
